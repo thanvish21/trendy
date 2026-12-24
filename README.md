@@ -1,46 +1,29 @@
-# trendy 🔥
+# Trendy
 
-Trending GitHub repos in your terminal. Zero dependencies — Python stdlib only.
+Find recently created GitHub projects from the terminal. Trendy ranks up to 15 repositories by total stars and excludes projects with 10 stars or fewer. It measures popularity within a creation window. It does not track daily star growth.
 
-Finds the most-starred repos **created recently**, so you see what's blowing up *right now*, not what was hot in 2015.
+## Try it
 
-## Install
+Use Python 3.9+ with internet access. No packages, tokens or configuration files are required.
 
-```bash
-curl -O https://raw.githubusercontent.com/thanvish21/trendy/main/trendy.py
-chmod +x trendy.py
+```sh
+git clone https://github.com/thanvish21/trendy.git
+cd trendy
+python3 trendy.py
+python3 trendy.py rust 30
+python3 trendy.py "" 1
 ```
 
-Or clone and alias it:
+The first command after setup searches all languages over seven days. The second looks for Rust projects over 30 days. The empty argument removes the language filter for a one-day search. The cutoff uses a calendar date.
 
-```bash
-git clone https://github.com/thanvish21/trendy
-echo 'alias trendy="python3 ~/trendy/trendy.py"' >> ~/.zshrc
-```
+## From query to terminal
 
-## Usage
+[trendy.py](trendy.py) builds a GitHub repository search with creation date, star count and optional language filters. It sends one anonymous request with a 15-second timeout. The renderer prints rank, stars, name, language and URL, shortening descriptions to 80 characters.
 
-```bash
-trendy              # top repos from the last 7 days
-trendy python       # only Python repos
-trendy rust 30      # Rust repos from the last 30 days
-trendy "" 1         # any language, last 24 hours
-```
+If no projects match, widen the window. If GitHub limits requests, wait before retrying. For a network error, check connectivity to api.github.com.
 
-Example output:
+## Development
 
-```
-🔥 Trending repos — last 7 day(s), language: python
+Run `python3 -B test_trendy.py` offline. The tests cover empty results, long descriptions and missing metadata.
 
- 1. ⭐   4213  someone/hot-new-thing  [Python]
-      An agent framework that does the thing everyone wants
-      https://github.com/someone/hot-new-thing
-```
-
-## How it works
-
-One request to the GitHub search API: repos `created:>N-days-ago`, sorted by stars. No scraping, no tokens needed (unauthenticated rate limit: 10 searches/min — plenty for daily use).
-
-## License
-
-MIT
+Released under the [MIT license](LICENSE).
